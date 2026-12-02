@@ -3,168 +3,501 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sua Barbearia | Cortes, Barba e Agendamento</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>Sua Barbearia | Cortes, Barba e Agendamento Online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-dark: #0D0D0D;
+      --bg-card: #161616;
+      --bg-section: #121212;
+      --gold: #D4AF37;
+      --gold-hover: #E5C158;
+      --text-main: #F5F5F5;
+      --text-muted: #A0A0A0;
+      --border: #262626;
+      --whats: #25D366;
+      --whats-hover: #1EBE5D;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: 'Montserrat', sans-serif;
-      background: linear-gradient(180deg, #0F0F0F 0%, #1A1A1A 100%);
-      color: #F5F5F5;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
     }
-    .card {
-      background: #181818;
-      width: 100%;
-      max-width: 410px;
-      border-radius: 22px;
-      padding: 30px 22px;
-      text-align: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
-      border: 1px solid #2C2C2C;
-    }
-    .avatar {
-      width: 90px;
-      height: 90px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      background: #222222;
-      border: 2.5px solid #D4AF37;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-    }
-    h1 {
-      font-size: 22px;
-      font-weight: 800;
+    h1, h2, h3, .brand {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
       letter-spacing: 0.5px;
-      color: #FFFFFF;
-      margin-bottom: 4px;
-      text-transform: uppercase;
     }
-    .subtitle {
-      font-size: 13px;
-      color: #A3A3A3;
-      margin-bottom: 22px;
+
+    /* Header */
+    header {
+      background: rgba(13, 13, 13, 0.95);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
     }
-    .btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 15px 18px;
-      margin-bottom: 12px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-whats {
-      background: #25D366;
-      color: #0D1F12;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25);
-    }
-    .btn-gold {
-      background: #D4AF37;
-      color: #121212;
-    }
-    .btn-outline {
-      background: #222222;
-      color: #E5E5E5;
-      border: 1px solid #363636;
-    }
-    .price-box {
-      background: #121212;
-      border: 1px solid #2A2A2A;
-      border-radius: 14px;
-      padding: 16px;
-      margin: 18px 0;
-      text-align: left;
-    }
-    .price-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: #D4AF37;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-    .price-row {
+    .nav-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
-      border-bottom: 1px dashed #2B2B2B;
-      font-size: 13.5px;
     }
-    .price-row:last-child { border-bottom: none; padding-bottom: 0; }
-    .service-name { color: #E5E5E5; font-weight: 500; }
-    .service-value { color: #D4AF37; font-weight: 700; }
-    .info-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #292929;
-      font-size: 12.5px;
-      color: #9E9E9E;
-      line-height: 1.6;
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .info-box strong { color: #E5E5E5; }
-    .footer {
-      margin-top: 16px;
-      font-size: 11px;
-      color: #666666;
+    .brand span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .btn-nav {
+      background: var(--gold);
+      color: #0D0D0D !important;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: 700 !important;
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top, #1F1B12 0%, #0D0D0D 70%);
+      padding: 76px 20px 68px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 720px; margin: 0 auto; }
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+      max-width: 580px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-whats {
+      background: var(--whats);
+      color: #08180D;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.2);
+    }
+    .btn-whats:hover { background: var(--whats-hover); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid #3A3A3A;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* Sections */
+    section { padding: 68px 20px; }
+    .alt-bg { background-color: var(--bg-section); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .container { max-width: 1060px; margin: 0 auto; }
+    .sec-head {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+    .sec-head h2 { font-size: 32px; margin-bottom: 8px; }
+    .sec-head h2 span { color: var(--gold); }
+    .sec-head p { color: var(--text-muted); font-size: 15px; }
+
+    /* Serviços e Preços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+    .service-card:hover { border-color: rgba(212, 175, 55, 0.5); }
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .service-top h3 { font-size: 20px; color: var(--text-main); }
+    .price {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    .service-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+    .service-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .service-link:hover { text-decoration: underline; }
+
+    /* Diferenciais */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 20px;
+    }
+    .feat-icon {
+      font-size: 26px;
+      margin-bottom: 12px;
+    }
+    .feat-card h3 { font-size: 18px; margin-bottom: 6px; }
+    .feat-card p { font-size: 14px; color: var(--text-muted); }
+
+    /* Avaliações */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .stars { color: var(--gold); font-size: 15px; margin-bottom: 10px; letter-spacing: 2px; }
+    .review-card p { font-size: 14px; color: #CCCCCC; font-style: italic; margin-bottom: 14px; }
+    .author { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+
+    /* Localização */
+    .loc-box {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      align-items: center;
+    }
+    .loc-info h3 { font-size: 26px; margin-bottom: 16px; }
+    .loc-detail { margin-bottom: 14px; font-size: 14.5px; color: var(--text-muted); }
+    .loc-detail strong { color: var(--text-main); display: block; margin-bottom: 2px; }
+    .map-frame {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 10px;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 34px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    footer strong { color: var(--text-main); }
+
+    /* Floating WhatsApp */
+    .float-whats {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--whats);
+      color: #08180D;
+      padding: 13px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links a:not(.btn-nav) { display: none; }
+      .hero h1 { font-size: 32px; }
+      .loc-box { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar">💈</div>
-    <h1>Sua Barbearia</h1>
-    <p class="subtitle">Corte • Barba • Estilo & Tradição</p>
 
-    <a class="btn btn-whats" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">
-      💬 Agendar Horário no WhatsApp
-    </a>
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">💈 SUA <span>BARBEARIA</span></a>
+      <nav class="nav-links">
+        <a href="#servicos">Serviços</a>
+        <a href="#diferenciais">Estrutura</a>
+        <a href="#avaliacoes">Avaliações</a>
+        <a href="#contato">Localização</a>
+        <a class="btn-nav" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">Agendar</a>
+      </nav>
+    </div>
+  </header>
 
-    <div class="price-box">
-      <div class="price-title">Tabela de Serviços</div>
-      <div class="price-row">
-        <span class="service-name">Corte Degradê / Social</span>
-        <span class="service-value">R$ 40</span>
-      </div>
-      <div class="price-row">
-        <span class="service-name">Barba na Navalha</span>
-        <span class="service-value">R$ 35</span>
-      </div>
-      <div class="price-row">
-        <span class="service-name">Combo (Corte + Barba)</span>
-        <span class="service-value">R$ 65</span>
-      </div>
-      <div class="price-row">
-        <span class="service-name">Sobrancelha</span>
-        <span class="service-value">R$ 15</span>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="tag">Estilo • Precisão • Resenha</span>
+      <h1>O corte certo para quem <span>valoriza o visual</span></h1>
+      <p>Atendimento com hora marcada, acabamento na navalha e ambiente preparado para você dar aquele trato no visual sem perder tempo em fila.</p>
+      <div class="hero-actions">
+        <a class="btn btn-whats" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">
+          💬 Agendar Horário Agora
+        </a>
+        <a class="btn btn-outline" href="#servicos">
+          Ver Tabela de Preços
+        </a>
       </div>
     </div>
+  </section>
 
-    <a class="btn btn-outline" href="https://maps.google.com" target="_blank">
-      📍 Como Chegar na Barbearia
-    </a>
+  <section id="servicos">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Nossos <span>Serviços</span></h2>
+        <p>Valores transparentes e agendamento direto em um clique</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Corte Degradê / Social</h3>
+              <span class="price">R$ 40</span>
+            </div>
+            <p>Corte na tesoura ou máquina com acabamento detalhado na navalha e finalização com pomada.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Quero%20agendar%20um%20Corte." target="_blank">Agendar este serviço →</a>
+        </div>
 
-    <div class="info-box">
-      <p><strong>Endereço:</strong> Rua Exemplo, 123 – Centro</p>
-      <p style="margin-top: 6px;"><strong>Horários:</strong> Ter a Sex: 9h às 20h | Sáb: 9h às 18h</p>
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Barba na Navalha</h3>
+              <span class="price">R$ 35</span>
+            </div>
+            <p>Alinhamento completo com toalha quente, espuma hidratante e óleo pós-barba.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Quero%20agendar%20Barba." target="_blank">Agendar este serviço →</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Combo Corte + Barba</h3>
+              <span class="price">R$ 65</span>
+            </div>
+            <p>O pacote completo para sair renovado com desconto especial no combo.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Quero%20agendar%20o%20Combo%20Corte%20%2B%20Barba." target="_blank">Agendar este serviço →</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Corte + Sobrancelha</h3>
+              <span class="price">R$ 50</span>
+            </div>
+            <p>Corte completo somado ao alinhamento natural da sobrancelha na navalha.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Quero%20agendar%20Corte%20%2B%20Sobrancelha." target="_blank">Agendar este serviço →</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Pezinho / Acabamento</h3>
+              <span class="price">R$ 15</span>
+            </div>
+            <p>Manutenção rápida dos contornos entre um corte e outro.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Quero%20agendar%20Pezinho." target="_blank">Agendar este serviço →</a>
+        </div>
+
+        <div class="service-card">
+          <div>
+            <div class="service-top">
+              <h3>Pigmentação / Luzes</h3>
+              <span class="price">A partir de R$ 45</span>
+            </div>
+            <p>Consulte disponibilidade e valores para alinhamento de cor ou platinado.</p>
+          </div>
+          <a class="service-link" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20Pigmenta%C3%A7%C3%A3o%20ou%20Luzes." target="_blank">Consultar no WhatsApp →</a>
+        </div>
+      </div>
     </div>
+  </section>
 
-    <p class="footer">Modelo demonstrativo • Personalizamos com sua logo e preços</p>
-  </div>
+  <section id="diferenciais" class="alt-bg">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Por que escolher a <span>Nossa Casa</span></h2>
+        <p>Estrutura pensada para o seu conforto do início ao fim</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <div class="feat-icon">⏱️</div>
+          <h3>Hora Marcada</h3>
+          <p>Agende pelo celular e seja atendido no horário combinado, sem espera desnecessária.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">❄️</div>
+          <h3>Ambiente Climatizado</h3>
+          <p>Espaço moderno, ar-condicionado, Wi-Fi liberado e aquela resenha de primeira.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">🍺</div>
+          <h3>Café & Cerveja Gelada</h3>
+          <p>Bebidas disponíveis para você relaxar enquanto dá um trato no visual.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">✂️</div>
+          <h3>Produtos Profissionais</h3>
+          <p>Trabalhamos apenas com pomadas, óleos e loções de alta qualidade.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="avaliacoes">
+    <div class="container">
+      <div class="sec-head">
+        <h2>O que dizem <span>Nossos Clientes</span></h2>
+        <p>Quem corta aqui, vira cliente fixo</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Melhor degradê da região! Atendimento pontual, ambiente top e preço super justo."</p>
+          <span class="author">— Lucas M.</span>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Agendar pelo link facilitou demais. Chego no horário, faço corte e barba e saio zero bala."</p>
+          <span class="author">— Rafael S.</span>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Capricho absurdo na navalha e toalha quente na barba. Recomendo de olhos fechados."</p>
+          <span class="author">— Gabriel T.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="alt-bg">
+    <div class="container">
+      <div class="loc-box">
+        <div class="loc-info">
+          <h3>Onde <span>Estamos</span></h3>
+          <div class="loc-detail">
+            <strong>📍 Endereço</strong>
+            Rua Exemplo, 123 – Centro (Personalizamos com seu endereço real)
+          </div>
+          <div class="loc-detail">
+            <strong>🕒 Horário de Funcionamento</strong>
+            Terça a Sexta: 9h às 20h<br>
+            Sábado: 9h às 18h
+          </div>
+          <div class="loc-detail">
+            <strong>📱 Agendamentos</strong>
+            (15) 99999-9999
+          </div>
+          <a class="btn btn-whats" style="margin-top: 8px;" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">
+            💬 Chamar no WhatsApp
+          </a>
+        </div>
+        <div>
+          <iframe class="map-frame" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=Sorocaba%20SP&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Sua Barbearia</strong> • Cortes, Barba e Estilo</p>
+    <p style="margin-top: 6px; font-size: 12px; opacity: 0.7;">Modelo demonstrativo • Personalizamos com sua logo, cores, preços e link de agendamento</p>
+  </footer>
+
+  <a class="float-whats" href="https://wa.me/5515999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio." target="_blank">
+    💬 Agendar
+  </a>
+
 </body>
 </html>
